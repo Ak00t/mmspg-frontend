@@ -553,6 +553,18 @@ export default function AdminTerminals() {
             </div>
             <div className="p-6 space-y-4">
               <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  Terminal Code <span className="text-xs text-slate-400 font-normal">({t('common.readOnly', 'Read-only')})</span>
+                </label>
+                <input 
+                  type="text" 
+                  disabled
+                  readOnly
+                  value={editingTerminal.terminalCode} 
+                  className="w-full px-3 py-2 border rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 sm:text-sm font-mono cursor-not-allowed border-slate-300 dark:border-slate-600 outline-none select-none"
+                />
+              </div>
+              <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{t('terminals.model')}</label>
                 <input 
                   type="text" 
@@ -562,11 +574,13 @@ export default function AdminTerminals() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Terminal Type</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  Terminal Type <span className="text-xs text-slate-400 font-normal">({t('common.readOnly', 'Read-only')})</span>
+                </label>
                 <select 
+                  disabled
                   value={editingTerminal.terminalType}
-                  onChange={(e) => setEditingTerminal({...editingTerminal, terminalType: e.target.value})}
-                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3 py-2 border rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 sm:text-sm cursor-not-allowed border-slate-300 dark:border-slate-600 outline-none select-none"
                 >
                   <option value="PHYSICAL_POS">Physical POS</option>
                   <option value="VIRTUAL_API">Virtual Checkout API</option>

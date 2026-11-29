@@ -227,12 +227,12 @@ export default function MerchantApprovals() {
   const handleSaveChanges = async () => {
     if (!selectedMerchant) return;
     try {
-      await updateMerchant(selectedMerchant.id, { businessName: editName, merchantCode: editRegNum });
+      await updateMerchant(selectedMerchant.id, { businessName: editName });
 
       setMerchants(prevMerchants =>
         prevMerchants.map(m =>
           m.id === selectedMerchant.id
-            ? { ...m, merchantName: editName, regNumber: editRegNum }
+            ? { ...m, merchantName: editName }
             : m
         )
       );
@@ -692,8 +692,16 @@ export default function MerchantApprovals() {
                 <input type="text" value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{t('merchants.merchantCode')}</label>
-                <input type="text" value={editRegNum} onChange={(e) => setEditRegNum(e.target.value)} className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  {t('merchants.merchantCode')} <span className="text-xs text-slate-400 font-normal">({t('common.readOnly', 'Read-only')})</span>
+                </label>
+                <input 
+                  type="text" 
+                  readOnly 
+                  disabled
+                  value={editRegNum} 
+                  className="w-full px-3 py-2 border rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-sm font-mono cursor-not-allowed border-slate-300 dark:border-slate-600 outline-none select-none" 
+                />
               </div>
             </div>
             <div className="px-6 py-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-100 dark:border-slate-700 flex justify-end space-x-3">

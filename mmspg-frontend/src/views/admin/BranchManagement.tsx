@@ -496,6 +496,19 @@ export default function BranchManagement() {
               </div>
 
               <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  {t('branches.branchCode')} <span className="text-xs text-slate-400 font-normal">({t('common.readOnly', 'Read-only')})</span>
+                </label>
+                <input 
+                  type="text" 
+                  disabled
+                  readOnly
+                  value={editingBranch.branchCode} 
+                  className="w-full px-3 py-2 border rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 sm:text-sm font-mono cursor-not-allowed border-slate-300 dark:border-slate-600 outline-none select-none"
+                />
+              </div>
+
+              <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{t('branches.branchName')}</label>
                 <input 
                   type="text" 
